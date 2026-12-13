@@ -10,11 +10,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            var t = localStorage.getItem('theme') ||
+                (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
     <script src="script.js" defer></script>
 </head>
 <body>
 
 <div class="spotlight" aria-hidden="true"></div>
+
+<div class="toggles">
+    <button id="lang-toggle" type="button" aria-label="Change language">TR</button>
+    <button id="theme-toggle" type="button" aria-label="Change theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+</div>
 
 <div class="page">
 
@@ -22,17 +37,17 @@
     <header class="intro">
         <div>
             <h1>Sude Çıvgın</h1>
-            <h2>Mobile Developer · Computer Engineer</h2>
-            <p class="tagline">I build iOS and Android apps with React Native, and I work on AI and deep learning.</p>
+            <h2 data-i18n="role">Mobile Developer · Computer Engineer</h2>
+            <p class="tagline" data-i18n="tagline">I build iOS and Android apps with React Native, and I work on AI and deep learning.</p>
 
             <nav class="nav" aria-label="Sections">
-                <a href="#about" class="active"><span class="line"></span>About</a>
-                <a href="#experience"><span class="line"></span>Experience</a>
-                <a href="#projects"><span class="line"></span>Projects</a>
-                <a href="#skills"><span class="line"></span>Skills</a>
-                <a href="#education"><span class="line"></span>Education</a>
-                <a href="#programs"><span class="line"></span>Programs</a>
-                <a href="#contact"><span class="line"></span>Contact</a>
+                <a href="#about" class="active"><span class="line"></span><span data-i18n="nav.about">About</span></a>
+                <a href="#experience"><span class="line"></span><span data-i18n="nav.experience">Experience</span></a>
+                <a href="#projects"><span class="line"></span><span data-i18n="nav.projects">Projects</span></a>
+                <a href="#skills"><span class="line"></span><span data-i18n="nav.skills">Skills</span></a>
+                <a href="#education"><span class="line"></span><span data-i18n="nav.education">Education</span></a>
+                <a href="#programs"><span class="line"></span><span data-i18n="nav.programs">Programs</span></a>
+                <a href="#contact"><span class="line"></span><span data-i18n="nav.contact">Contact</span></a>
             </nav>
         </div>
 
@@ -58,19 +73,19 @@
     <main class="content">
 
         <section id="about">
-            <h3 class="section-title">About</h3>
-            <p>
+            <h3 class="section-title" data-i18n="nav.about">About</h3>
+            <p data-i18n="about.1">
                 I'm a <strong>Computer Engineer</strong>, graduated from <strong>Düzce University</strong>,
                 and I work as a <strong>mobile developer</strong>. I build and ship
                 <strong>iOS and Android apps</strong> with <strong>React Native</strong> and TypeScript,
                 and I also work on the <strong>web and backend</strong> side.
             </p>
-            <p>
+            <p data-i18n="about.2">
                 At work I build AI features into production apps: <strong>LLM APIs</strong>,
                 <strong>AI agents</strong>, tool calling and <strong>RAG</strong>. I care about solutions
                 that are useful for users and easy to maintain.
             </p>
-            <p>
+            <p data-i18n="about.3">
                 Outside of work, I build AI and deep learning projects: LLM agents, how they can be attacked
                 and defended, and deep learning models for images. My focus is where mobile and AI meet:
                 <strong>on-device AI</strong> and safe <strong>mobile AI agents</strong>.
@@ -78,17 +93,17 @@
         </section>
 
         <section id="experience">
-            <h3 class="section-title">Experience</h3>
+            <h3 class="section-title" data-i18n="nav.experience">Experience</h3>
 
             <div class="card">
-                <div class="card-meta">Jul 2025 – Dec 2026</div>
+                <div class="card-meta" data-i18n="date.job">Jul 2025 – Dec 2026</div>
                 <div>
-                    <h4>Mobile Developer · Mobiva Teknoloji A.Ş.</h4>
-                    <p class="sub">Full-time · Mobile, web and backend. Joined as a long-term intern.</p>
+                    <h4 data-i18n="job.title">Mobile Developer · Mobiva Teknoloji A.Ş.</h4>
+                    <p class="sub" data-i18n="job.sub">Full-time · Mobile, web and backend. Joined as a long-term intern.</p>
                     <ul class="bullets">
-                        <li>Built and shipped the iOS and Android versions of React Native (TypeScript) apps, including Google Play and App Store releases.</li>
-                        <li>Built AI features into the apps by connecting LLM APIs on AWS Bedrock.</li>
-                        <li>Integrated Firebase (Auth, Remote Config, Crashlytics), Google Analytics, push notifications and Stripe payments and subscriptions.</li>
+                        <li data-i18n="job.b1">Built and shipped the iOS and Android versions of React Native (TypeScript) apps, including Google Play and App Store releases.</li>
+                        <li data-i18n="job.b2">Built AI features into the apps by connecting LLM APIs on AWS Bedrock.</li>
+                        <li data-i18n="job.b3">Integrated Firebase (Auth, Remote Config, Crashlytics), Google Analytics, push notifications and Stripe payments and subscriptions.</li>
                     </ul>
                     <ul class="tags">
                         <li>React Native</li><li>TypeScript</li><li>iOS</li><li>Android</li><li>Firebase</li><li>Google Analytics</li><li>Stripe</li><li>AWS Bedrock</li>
@@ -97,87 +112,87 @@
             </div>
 
             <div class="card">
-                <div class="card-meta">Aug – Sep 2025</div>
+                <div class="card-meta" data-i18n="date.qnb">Aug – Sep 2025</div>
                 <div>
-                    <h4>IT Intern · QNB Türkiye</h4>
-                    <p>Learned from corporate teams about AI in fintech apps, AI-powered customer experience, and secure, scalable financial systems.</p>
+                    <h4 data-i18n="qnb.title">IT Intern · QNB Türkiye</h4>
+                    <p data-i18n="qnb.text">Learned from corporate teams about AI in fintech apps, AI-powered customer experience, and secure, scalable financial systems.</p>
                 </div>
             </div>
 
             <div class="card">
-                <div class="card-meta">Aug – Sep 2024</div>
+                <div class="card-meta" data-i18n="date.ecording">Aug – Sep 2024</div>
                 <div>
-                    <h4>Web Development Intern · Ecording</h4>
-                    <p>Built a responsive web app with React (hooks, state management), HTML5, CSS3 and Bootstrap, working as a team with Git and GitHub.</p>
+                    <h4 data-i18n="ecording.title">Web Development Intern · Ecording</h4>
+                    <p data-i18n="ecording.text">Built a responsive web app with React (hooks, state management), HTML5, CSS3 and Bootstrap, working as a team with Git and GitHub.</p>
                     <ul class="tags"><li>React</li><li>Bootstrap</li><li>Git</li></ul>
                 </div>
             </div>
         </section>
 
         <section id="projects">
-            <h3 class="section-title">Projects</h3>
+            <h3 class="section-title" data-i18n="nav.projects">Projects</h3>
 
             <a class="card link-card" href="https://github.com/sudecivgin/llm-gui-agent-safety-research" target="_blank" rel="noopener">
-                <div class="card-meta">AI · Research</div>
+                <div class="card-meta" data-i18n="meta.research">AI · Research</div>
                 <div>
                     <h4>LLM GUI Agent Safety <span class="arrow">↗</span></h4>
-                    <p>Prompt-injection attacks and defenses for LLM agents that control phones, measured by attack success and task success.</p>
+                    <p data-i18n="p.llm">Prompt-injection attacks and defenses for LLM agents that control phones, measured by attack success and task success.</p>
                     <ul class="tags"><li>Python</li><li>LLM agents</li><li>Android</li><li>Gemini</li></ul>
                 </div>
             </a>
 
             <a class="card link-card" href="https://github.com/sudecivgin/drug-moa-prediction-dl" target="_blank" rel="noopener">
-                <div class="card-meta">AI · Deep learning</div>
+                <div class="card-meta" data-i18n="meta.dl">AI · Deep learning</div>
                 <div>
                     <h4>Drug MoA Prediction <span class="arrow">↗</span></h4>
-                    <p>Predicting a drug's mechanism of action from cell microscopy images, with leakage-aware evaluation.</p>
+                    <p data-i18n="p.moa">Predicting a drug's mechanism of action from cell microscopy images, with leakage-aware evaluation.</p>
                     <ul class="tags"><li>Python</li><li>PyTorch</li><li>Computer vision</li><li>BBBC021</li></ul>
                 </div>
             </a>
 
             <a class="card link-card" href="https://github.com/sudecivgin/bankmate" target="_blank" rel="noopener">
-                <div class="card-meta">AI · Agents</div>
+                <div class="card-meta" data-i18n="meta.agents">AI · Agents</div>
                 <div>
                     <h4>BankMate <span class="arrow">↗</span></h4>
-                    <p>Multi-agent AI banking assistant with RAG, guardrails, PII masking and an MCP server.</p>
+                    <p data-i18n="p.bankmate">Multi-agent AI banking assistant with RAG, guardrails, PII masking and an MCP server.</p>
                     <ul class="tags"><li>LangGraph</li><li>RAG</li><li>FastAPI</li><li>MCP</li></ul>
                 </div>
             </a>
 
             <a class="card link-card" href="https://github.com/sudecivgin/ai-assistant" target="_blank" rel="noopener">
-                <div class="card-meta">Mobile · Full stack</div>
+                <div class="card-meta" data-i18n="meta.mobilefs">Mobile · Full stack</div>
                 <div>
                     <h4>AI Assistant <span class="arrow">↗</span></h4>
-                    <p>Cross-platform AI assistant app with its own .NET backend using Gemini, Docker, Redis and RabbitMQ.</p>
+                    <p data-i18n="p.assistant">Cross-platform AI assistant app with its own .NET backend using Gemini, Docker, Redis and RabbitMQ.</p>
                     <ul class="tags"><li>React Native</li><li>Expo</li><li>.NET</li><li>Redis</li></ul>
                 </div>
             </a>
 
             <a class="card link-card" href="https://github.com/sudecivgin/MovieApp" target="_blank" rel="noopener">
-                <div class="card-meta">Mobile</div>
+                <div class="card-meta" data-i18n="meta.mobile">Mobile</div>
                 <div>
                     <h4>MovieApp <span class="arrow">↗</span></h4>
-                    <p>Movie and TV series app with the TMDB API: search, favorites and content discovery.</p>
+                    <p data-i18n="p.movie">Movie and TV series app with the TMDB API: search, favorites and content discovery.</p>
                     <ul class="tags"><li>React Native</li><li>TypeScript</li><li>TMDB API</li></ul>
                 </div>
             </a>
 
             <a class="card link-card" href="https://github.com/sudecivgin/RickMorty_characters" target="_blank" rel="noopener">
-                <div class="card-meta">Mobile</div>
+                <div class="card-meta" data-i18n="meta.mobile">Mobile</div>
                 <div>
                     <h4>Rick and Morty Characters <span class="arrow">↗</span></h4>
-                    <p>Character explorer with search, detail pages and pagination.</p>
+                    <p data-i18n="p.rick">Character explorer with search, detail pages and pagination.</p>
                     <ul class="tags"><li>React Native</li><li>JavaScript</li><li>REST API</li></ul>
                 </div>
             </a>
 
-            <a class="more-link" href="https://github.com/sudecivgin?tab=repositories" target="_blank" rel="noopener">All projects on GitHub <span class="arrow">↗</span></a>
+            <a class="more-link" href="https://github.com/sudecivgin?tab=repositories" target="_blank" rel="noopener"><span data-i18n="more">All projects on GitHub</span> <span class="arrow">↗</span></a>
         </section>
 
         <section id="skills">
-            <h3 class="section-title">Skills</h3>
+            <h3 class="section-title" data-i18n="nav.skills">Skills</h3>
             <div class="skill-row">
-                <h4>Mobile</h4>
+                <h4 data-i18n="skills.mobile">Mobile</h4>
                 <ul class="tags"><li>React Native</li><li>TypeScript</li><li>JavaScript</li><li>Expo</li><li>Java</li><li>Android SDK</li><li>MVVM</li><li>Jetpack</li><li>Gradle</li><li>RevenueCat</li></ul>
             </div>
             <div class="skill-row">
@@ -197,52 +212,52 @@
                 <ul class="tags"><li>Docker</li><li>CI/CD</li><li>Jenkins</li><li>Git &amp; GitHub</li><li>AWS DevOps tools</li><li>Unit testing</li></ul>
             </div>
             <div class="skill-row">
-                <h4>Tools &amp; languages</h4>
-                <ul class="tags"><li>Linear</li><li>Jira</li><li>Figma</li><li>Google Analytics</li><li>Turkish</li><li>English</li></ul>
+                <h4 data-i18n="skills.tools">Tools &amp; languages</h4>
+                <ul class="tags"><li>Linear</li><li>Jira</li><li>Figma</li><li>Google Analytics</li><li data-i18n="lang.tr">Turkish</li><li data-i18n="lang.en">English</li></ul>
             </div>
         </section>
 
         <section id="education">
-            <h3 class="section-title">Education</h3>
+            <h3 class="section-title" data-i18n="nav.education">Education</h3>
             <div class="card">
                 <div class="card-meta">2022 – 2026</div>
                 <div>
-                    <h4>B.Sc. Computer Engineering</h4>
-                    <p>Düzce University · GPA 3.24</p>
+                    <h4 data-i18n="edu.title">B.Sc. Computer Engineering</h4>
+                    <p data-i18n="edu.text">Düzce University · GPA 3.24</p>
                 </div>
             </div>
         </section>
 
         <section id="programs">
-            <h3 class="section-title">Programs</h3>
+            <h3 class="section-title" data-i18n="nav.programs">Programs</h3>
             <div class="card">
-                <div class="card-meta">Jun – Aug 2025</div>
+                <div class="card-meta" data-i18n="date.ford">Jun – Aug 2025</div>
                 <div>
-                    <h4>Gelecek Hayalim Program · Ford Otosan</h4>
-                    <p>Technology and innovation program for women in STEM, focused on data science and mobile app development.</p>
+                    <h4 data-i18n="ford.title">Gelecek Hayalim Program · Ford Otosan</h4>
+                    <p data-i18n="ford.text">Technology and innovation program for women in STEM, focused on data science and mobile app development.</p>
                 </div>
             </div>
             <div class="card">
-                <div class="card-meta">Apr – Jul 2024</div>
+                <div class="card-meta" data-i18n="date.yea">Apr – Jul 2024</div>
                 <div>
                     <h4>Young Executive Academy</h4>
-                    <p>Development program focused on AI and software.</p>
+                    <p data-i18n="yea.text">Development program focused on AI and software.</p>
                 </div>
             </div>
         </section>
 
         <section id="contact">
-            <h3 class="section-title">Contact</h3>
-            <p>Have a question or an idea? Send me a message, or write to me directly by <a class="inline-link" href="mailto:cvgnsude57@gmail.com">e-mail</a>.</p>
+            <h3 class="section-title" data-i18n="nav.contact">Contact</h3>
+            <p data-i18n="contact.text">Have a question or an idea? Send me a message, or write to me directly by <a class="inline-link" href="mailto:cvgnsude57@gmail.com">e-mail</a>.</p>
 
             <form action="https://formspree.io/f/xwpbogdp" method="POST" class="form">
                 <div class="form-row">
-                    <input type="text" name="name" placeholder="Name" required>
-                    <input type="email" name="email" placeholder="E-mail" required>
+                    <input type="text" name="name" placeholder="Name" data-i18n-ph="ph.name" required>
+                    <input type="email" name="email" placeholder="E-mail" data-i18n-ph="ph.email" required>
                 </div>
-                <input type="text" name="subject" placeholder="Subject" required>
-                <textarea name="message" rows="5" placeholder="Your message" required></textarea>
-                <button type="submit">Send message</button>
+                <input type="text" name="subject" placeholder="Subject" data-i18n-ph="ph.subject" required>
+                <textarea name="message" rows="5" placeholder="Your message" data-i18n-ph="ph.message" required></textarea>
+                <button type="submit" data-i18n="contact.send">Send message</button>
             </form>
         </section>
 
