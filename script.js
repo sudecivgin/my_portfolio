@@ -11,7 +11,7 @@ const TR = {
     'nav.programs': 'Programlar',
     'nav.contact': 'İletişim',
 
-    'about.1': '<strong>Düzce Üniversitesi</strong> mezunu bir <strong>Bilgisayar Mühendisiyim</strong> ve <strong>mobil geliştirici</strong> olarak çalışıyorum. <strong>React Native</strong> ve TypeScript ile <strong>iOS ve Android uygulamaları</strong> geliştirip yayınlıyorum; <strong>web ve backend</strong> tarafında da çalışıyorum.',
+    'about.1': '<strong>Düzce Üniversitesi</strong> mezunu bir <strong>Bilgisayar Mühendisiyim</strong> ve <strong>mobil geliştirici</strong> olarak çalışıyorum. <strong>React Native</strong> ve TypeScript ile <strong>iOS ve Android uygulamaları</strong> geliştiriyorum; <strong>web ve backend</strong> tarafında da çalışıyorum.',
     'about.2': 'İşte production uygulamalara yapay zekâ özellikleri ekliyorum: <strong>LLM API\'leri</strong>, <strong>AI agent\'lar</strong>, tool calling ve <strong>RAG</strong>. Kullanıcının gerçekten işine yarayan ve bakımı kolay çözümler üretmeyi önemsiyorum.',
     'about.3': 'İş dışında yapay zekâ ve deep learning projeleri geliştiriyorum: LLM agent\'lar, bu agent\'lara yönelik saldırılar ve savunmalar, görüntüler için deep learning modelleri. Odağım mobil ile yapay zekânın kesiştiği alan: <strong>cihaz üzerinde çalışan yapay zekâ</strong> ve güvenli <strong>mobil AI agent\'ları</strong>.',
 
@@ -23,7 +23,7 @@ const TR = {
 
     'job.title': 'Mobil Geliştirici · Mobiva Teknoloji A.Ş.',
     'job.sub': 'Tam zamanlı · Mobil, web ve backend. Uzun dönem stajyer olarak başladım.',
-    'job.b1': 'React Native (TypeScript) uygulamalarının iOS ve Android sürümlerini geliştirip yayınladım; Google Play ve App Store yayınları dahil.',
+    'job.b1': 'React Native (TypeScript) uygulamalarının iOS ve Android sürümlerinde yeni özellik geliştirme, hata giderme ve hotfix yaptım.',
     'job.b2': 'AWS Bedrock üzerindeki LLM API\'lerini bağlayarak uygulamalara yapay zekâ özellikleri ekledim.',
     'job.b3': 'Firebase (Auth, Remote Config, Crashlytics), Google Analytics, push bildirimleri ve Stripe ödeme ve aboneliklerini entegre ettim.',
 
