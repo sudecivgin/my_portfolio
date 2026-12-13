@@ -3,371 +3,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sude's Diary </title>
+    <title>Sude Çıvgın</title>
+    <meta name="description" content="Sude Çıvgın: Computer Engineer and mobile developer working with React Native, full-stack development and AI.">
     <link rel="shortcut icon" href="img/icon.png" type="image/x-icon">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <script src="script.js" defer></script>
-
-    
 </head>
 <body>
 
-<header class="header">
-    <a href="#home" class="logo">Sude's <span> Diary </span> </a>
+<div class="spotlight" aria-hidden="true"></div>
 
-<i class='bx bx-menu' id="menu-icon"></i>
+<div class="page">
 
-<nav class="navbar">
-  <a href="#home" class="active">Home</a>
-  <a href="#Education">Education</a>
-  <a href="#Services">Services</a>
-  <a href="#testimonials">RoadMap</a> 
-  <a href="#contact">Contact</a>
-</nav>
+    <!-- LEFT: fixed intro -->
+    <header class="intro">
+        <div>
+            <h1>Sude Çıvgın</h1>
+            <h2>Mobile Developer · Computer Engineer</h2>
+            <p class="tagline">I build iOS and Android apps with React Native, and I work on AI and deep learning.</p>
 
-</header>
+            <nav class="nav" aria-label="Sections">
+                <a href="#about" class="active"><span class="line"></span>About</a>
+                <a href="#experience"><span class="line"></span>Experience</a>
+                <a href="#projects"><span class="line"></span>Projects</a>
+                <a href="#skills"><span class="line"></span>Skills</a>
+                <a href="#education"><span class="line"></span>Education</a>
+                <a href="#programs"><span class="line"></span>Programs</a>
+                <a href="#contact"><span class="line"></span>Contact</a>
+            </nav>
+        </div>
 
+        <div class="intro-bottom">
+            <div class="socials">
+                <a href="https://github.com/sudecivgin" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/sude-civgin-964751297/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+                </a>
+                <a href="https://medium.com/@cvgnsude57" target="_blank" rel="noopener" aria-label="Medium">
+                    <svg viewBox="0 0 24 24"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12Zm7.42 0c0 3.54-1.51 6.42-3.38 6.42S14.2 15.54 14.2 12s1.51-6.42 3.38-6.42S20.96 8.46 20.96 12ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z"/></svg>
+                </a>
+                <a href="mailto:cvgnsude57@gmail.com" aria-label="E-mail">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
 
+    <!-- RIGHT: content -->
+    <main class="content">
 
-<!--home-->
+        <section id="about">
+            <h3 class="section-title">About</h3>
+            <p>
+                I'm a <strong>Computer Engineer</strong>, graduated from <strong>Düzce University</strong>,
+                and I work as a <strong>mobile developer</strong>. I build and ship
+                <strong>iOS and Android apps</strong> with <strong>React Native</strong> and TypeScript,
+                and I also work on the <strong>web and backend</strong> side.
+            </p>
+            <p>
+                At work I build AI features into production apps: <strong>LLM APIs</strong>,
+                <strong>AI agents</strong>, tool calling and <strong>RAG</strong>. I care about solutions
+                that are useful for users and easy to maintain.
+            </p>
+            <p>
+                Outside of work, I build AI and deep learning projects: LLM agents, how they can be attacked
+                and defended, and deep learning models for images. My focus is where mobile and AI meet:
+                <strong>on-device AI</strong> and safe <strong>mobile AI agents</strong>.
+            </p>
+        </section>
 
-<section class="Home" id="home">
+        <section id="experience">
+            <h3 class="section-title">Experience</h3>
 
-<div class="Home-content">
-<h1>Hi! I'm Sude</h1>
-<h3 class="text-animation ">I'm<span></span></h3>
-<p> Hello! I am an engineer candidate who cares about continuous self-improvement and is interested in technology.
-    In the software world, I focus on developing user-oriented, aesthetic and functional interfaces, especially in the frontend field. 
-    I enjoy both producing and creating visually impressive works while writing code. This process gives me new experiences every time.
-
-I don't see exploration as limited to software. 
-Music, in particular, has an important place in my life and I love it so much that it can accompany almost every moment. 
-Writing, blogging and putting my thoughts into words is also one of the things I enjoy the most!!
-</p>
-
-
-<div class="social-icons">
-  <a href="https://github.com/sudecivgin" target="_blank">
-    <i class='bx bxl-github'></i>
-  </a>
-
-  <a href="https://www.linkedin.com/in/sude-civgin-964751297/" target="_blank">
-    <i class='bx bxl-linkedin'></i>
-  </a>
-</div>
-
-
-
-<div class="btn-group">
-
-  <a href="sude_cvson (3).pdf" class="btn" target="_blank">CV</a>
-  <a href="#contact" class="btn">Contact</a>
-</div>
-
-</div>
-
-</div>
-
-
-<div class="Home-img">
-    <img src="img/profill.png" alt="">
-</div>
-
-</section>
-
-
-<!--education-->
-
-<section class="Education" id="Education">
-    <h2 class="heading">EDUCATION</h2>
-
-    <div class="timeline-items">
-        <div class="timeline-item">
-            <div class="timeline-dot"></div>
-                <div class="timeline-date">2014 - 2018</div>
-                <div class="timeline-content">
-                    <h3>MIDDLE SCHOOL</h3>
-                    <p>GELİNCİK ORTAOKULU: During my secondary school education,
-                         I participated in various scientific activities in line with my interest in science and technology.
-                          I gained basic experience in applying scientific methods, conducting research and presenting projects, 
-                          especially by taking an active role in TUBITAK Science Fair projects.
-In addition, I participated in various poetry and book narration competitions and achieved degrees. 
-This process contributed to the development of my written expression skills and social skills such as public speaking.
-                    </p>
+            <div class="card">
+                <div class="card-meta">Jul 2025 – Dec 2026</div>
+                <div>
+                    <h4>Mobile Developer · Mobiva Teknoloji A.Ş.</h4>
+                    <p class="sub">Full-time · Mobile, web and backend. Joined as a long-term intern.</p>
+                    <ul class="bullets">
+                        <li>Built and shipped the iOS and Android versions of React Native (TypeScript) apps, including Google Play and App Store releases.</li>
+                        <li>Built AI features into the apps by connecting LLM APIs on AWS Bedrock.</li>
+                        <li>Integrated Firebase (Auth, Remote Config, Crashlytics), Google Analytics, push notifications and Stripe payments and subscriptions.</li>
+                    </ul>
+                    <ul class="tags">
+                        <li>React Native</li><li>TypeScript</li><li>iOS</li><li>Android</li><li>Firebase</li><li>Google Analytics</li><li>Stripe</li><li>AWS Bedrock</li>
+                    </ul>
                 </div>
             </div>
 
-            
- <div class="timeline-item">
-            <div class="timeline-dot"></div>
-                <div class="timeline-date">2018 - 2022</div>
-                <div class="timeline-content">
-                    <h3>HIGH SCHOOL</h3>
-                    <p>SİNOP ANADOLU LİSESİ: During my high school education,
-                         my interest in mathematics became evident and my academic orientation began to take shape accordingly. 
-                         The TUBITAK 4004-supported “Engineers of the Future” project, which I participated in during a summer semester, 
-                         contributed to reinforcing my interest in engineering and clarifying my career goals. Thanks to this project, I improved my analytical thinking, problem solving and teamwork skills by participating in technical applications.
-                    </p>
+            <div class="card">
+                <div class="card-meta">Aug – Sep 2025</div>
+                <div>
+                    <h4>IT Intern · QNB Türkiye</h4>
+                    <p>Learned from corporate teams about AI in fintech apps, AI-powered customer experience, and secure, scalable financial systems.</p>
                 </div>
             </div>
-   
- <div class="timeline-item">
-            <div class="timeline-dot"></div>
-                <div class="timeline-date">2022 - 2026</div>
-                <div class="timeline-content">
-                    <h3>UNIVERSITY (UNDERGRADUATE)</h3>
-                    <p>DÜZCE ÜNİVERSİTESİ: I started my university education with a preference for Computer Engineering and have been advancing myself in the field of software.
-                         Especially in the field of frontend development, I develop projects with React.js library and design user experience-oriented interfaces. At the same time, I am working on modern backend technologies such as Node.js, Express.js and MongoDB to become a full stack developer.
-                         I am constantly trying to improve my technical competence and sectoral knowledge through internship programs and individual projects.
-                       
-                        
-                    </p>
+
+            <div class="card">
+                <div class="card-meta">Aug – Sep 2024</div>
+                <div>
+                    <h4>Web Development Intern · Ecording</h4>
+                    <p>Built a responsive web app with React (hooks, state management), HTML5, CSS3 and Bootstrap, working as a team with Git and GitHub.</p>
+                    <ul class="tags"><li>React</li><li>Bootstrap</li><li>Git</li></ul>
                 </div>
             </div>
- </div>
+        </section>
 
-</section>
+        <section id="projects">
+            <h3 class="section-title">Projects</h3>
 
+            <a class="card link-card" href="https://github.com/sudecivgin/llm-gui-agent-safety-research" target="_blank" rel="noopener">
+                <div class="card-meta">AI · Research</div>
+                <div>
+                    <h4>LLM GUI Agent Safety <span class="arrow">↗</span></h4>
+                    <p>Prompt-injection attacks and defenses for LLM agents that control phones, measured by attack success and task success.</p>
+                    <ul class="tags"><li>Python</li><li>LLM agents</li><li>Android</li><li>Gemini</li></ul>
+                </div>
+            </a>
 
+            <a class="card link-card" href="https://github.com/sudecivgin/drug-moa-prediction-dl" target="_blank" rel="noopener">
+                <div class="card-meta">AI · Deep learning</div>
+                <div>
+                    <h4>Drug MoA Prediction <span class="arrow">↗</span></h4>
+                    <p>Predicting a drug's mechanism of action from cell microscopy images, with leakage-aware evaluation.</p>
+                    <ul class="tags"><li>Python</li><li>PyTorch</li><li>Computer vision</li><li>BBBC021</li></ul>
+                </div>
+            </a>
 
-<!--services-->
-<section id="Services"class="Services">
-    <h2 class="heading">SERVICES</h2>
+            <a class="card link-card" href="https://github.com/sudecivgin/bankmate" target="_blank" rel="noopener">
+                <div class="card-meta">AI · Agents</div>
+                <div>
+                    <h4>BankMate <span class="arrow">↗</span></h4>
+                    <p>Multi-agent AI banking assistant with RAG, guardrails, PII masking and an MCP server.</p>
+                    <ul class="tags"><li>LangGraph</li><li>RAG</li><li>FastAPI</li><li>MCP</li></ul>
+                </div>
+            </a>
 
-    <div class="services-container">
+            <a class="card link-card" href="https://github.com/sudecivgin/ai-assistant" target="_blank" rel="noopener">
+                <div class="card-meta">Mobile · Full stack</div>
+                <div>
+                    <h4>AI Assistant <span class="arrow">↗</span></h4>
+                    <p>Cross-platform AI assistant app with its own .NET backend using Gemini, Docker, Redis and RabbitMQ.</p>
+                    <ul class="tags"><li>React Native</li><li>Expo</li><li>.NET</li><li>Redis</li></ul>
+                </div>
+            </a>
 
-        <div class="services-box">
-            <div class="services-info">
-                <h4>Front-end Development</h4>
-                <p>In the frontend development process, I am particularly interested in user interface design. In this direction, I have gained experience in areas such as developing restaurant website interfaces and have enjoyed every stage of this process. 
-                    I continue my work with React.js, and I am also developing myself on the Next.js framework to gain advanced competencies.
+            <a class="card link-card" href="https://github.com/sudecivgin/MovieApp" target="_blank" rel="noopener">
+                <div class="card-meta">Mobile</div>
+                <div>
+                    <h4>MovieApp <span class="arrow">↗</span></h4>
+                    <p>Movie and TV series app with the TMDB API: search, favorites and content discovery.</p>
+                    <ul class="tags"><li>React Native</li><li>TypeScript</li><li>TMDB API</li></ul>
+                </div>
+            </a>
 
-                </p>
+            <a class="card link-card" href="https://github.com/sudecivgin/RickMorty_characters" target="_blank" rel="noopener">
+                <div class="card-meta">Mobile</div>
+                <div>
+                    <h4>Rick and Morty Characters <span class="arrow">↗</span></h4>
+                    <p>Character explorer with search, detail pages and pagination.</p>
+                    <ul class="tags"><li>React Native</li><li>JavaScript</li><li>REST API</li></ul>
+                </div>
+            </a>
+
+            <a class="more-link" href="https://github.com/sudecivgin?tab=repositories" target="_blank" rel="noopener">All projects on GitHub <span class="arrow">↗</span></a>
+        </section>
+
+        <section id="skills">
+            <h3 class="section-title">Skills</h3>
+            <div class="skill-row">
+                <h4>Mobile</h4>
+                <ul class="tags"><li>React Native</li><li>TypeScript</li><li>JavaScript</li><li>Expo</li><li>Java</li><li>Android SDK</li><li>MVVM</li><li>Jetpack</li><li>Gradle</li><li>RevenueCat</li></ul>
             </div>
-        </div>
-
-<div class="services-box">
-            <div class="services-info">
-                <h4>Mobile Development</h4>
-                <p>In the past, I gained mobile interface development experience with Flutter within the scope of my mobile-oriented studies. 
-                    In this process, I tried to improve myself on mobile user experience by designing an Instagram application interface. 
-                    In the future, I aim to deepen especially in React Native, and I plan to increase my mobile development skills by focusing on this area during my upcoming internship period.
-
-                </p>
+            <div class="skill-row">
+                <h4>AI &amp; LLM</h4>
+                <ul class="tags"><li>AWS Bedrock</li><li>Gemini API</li><li>Self-hosted LLMs</li><li>RAG</li><li>AI agents &amp; multi-agent</li><li>Tool / function calling</li><li>Prompt &amp; context engineering</li><li>LangGraph</li><li>MCP</li><li>Python</li><li>PyTorch</li><li>Web scraping</li></ul>
             </div>
-        </div>
-    </div>
-</section>
+            <div class="skill-row">
+                <h4>Backend</h4>
+                <ul class="tags"><li>REST APIs</li><li>Firebase</li><li>Supabase</li><li>Stripe</li><li>.NET</li><li>C#</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>PostgreSQL</li><li>Redis</li><li>RabbitMQ</li><li>FastAPI</li></ul>
+            </div>
+            <div class="skill-row">
+                <h4>Frontend</h4>
+                <ul class="tags"><li>React</li><li>TypeScript</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li></ul>
+            </div>
+            <div class="skill-row">
+                <h4>DevOps &amp; Test</h4>
+                <ul class="tags"><li>Docker</li><li>CI/CD</li><li>Jenkins</li><li>Git &amp; GitHub</li><li>AWS DevOps tools</li><li>Unit testing</li></ul>
+            </div>
+            <div class="skill-row">
+                <h4>Tools &amp; languages</h4>
+                <ul class="tags"><li>Linear</li><li>Jira</li><li>Figma</li><li>Google Analytics</li><li>Turkish</li><li>English</li></ul>
+            </div>
+        </section>
 
+        <section id="education">
+            <h3 class="section-title">Education</h3>
+            <div class="card">
+                <div class="card-meta">2022 – 2026</div>
+                <div>
+                    <h4>B.Sc. Computer Engineering</h4>
+                    <p>Düzce University · GPA 3.24</p>
+                </div>
+            </div>
+        </section>
 
-<!--roadmap-->
+        <section id="programs">
+            <h3 class="section-title">Programs</h3>
+            <div class="card">
+                <div class="card-meta">Jun – Aug 2025</div>
+                <div>
+                    <h4>Gelecek Hayalim Program · Ford Otosan</h4>
+                    <p>Technology and innovation program for women in STEM, focused on data science and mobile app development.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-meta">Apr – Jul 2024</div>
+                <div>
+                    <h4>Young Executive Academy</h4>
+                    <p>Development program focused on AI and software.</p>
+                </div>
+            </div>
+        </section>
 
-<section class="testimonials" id="testimonials">
-  <div class="testimonials-box">
-    <h2 class="heading">ROADMAP</h2>
+        <section id="contact">
+            <h3 class="section-title">Contact</h3>
+            <p>Have a question or an idea? Send me a message, or write to me directly by <a class="inline-link" href="mailto:cvgnsude57@gmail.com">e-mail</a>.</p>
 
-    <button class="scroll-btn left" onclick="scrollTestimonials('left')">&#10094;</button>
+            <form action="https://formspree.io/f/xwpbogdp" method="POST" class="form">
+                <div class="form-row">
+                    <input type="text" name="name" placeholder="Name" required>
+                    <input type="email" name="email" placeholder="E-mail" required>
+                </div>
+                <input type="text" name="subject" placeholder="Subject" required>
+                <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+                <button type="submit">Send message</button>
+            </form>
+        </section>
 
-    <div class="wrapper" id="testimonial-wrapper">
-      <div class="testimonial-item">
-        <img src="img/flutter.png" alt="" />
-        <h2>Flutter</h2>
-        <div class="rating">
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bx-star'></i>
-          <i class='bx bx-star'></i>
-          <i class='bx bx-star'></i>
-        </div>
-        <p>
-         “I started my mobile development journey with Flutter.
-         Although I took my first steps in this field, 
-         my interest in frontend development increased over time and I turned to web technologies.”
-        </p>
-      </div>
+        <footer class="footer">
+            <p>© 2026 Sude Çıvgın</p>
+        </footer>
 
-      <div class="testimonial-item">
-        <img src="img/html.png" alt="" />
-        <h2>HTML</h2>
-        <div class="rating">
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bx-star'></i>
-        </div>
-        <p>
-          “After mobile, I wanted to learn web development techniques and started training on html,
-          one of the main ones."
-        </p>
-      </div>
-
-      <div class="testimonial-item">
-        <img src="img/css-.png" alt="" />
-        <h2>CSS</h2>
-        <div class="rating">
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bx-star'></i>
-        </div>
-        <p>
-           “It is the structure used to set the appearance of that file together with the html.
-           html and css cannot be considered separately when learning web page”
-        </p>
-      </div>
-
-      <div class="testimonial-item">
-        <img src="img/react.png" alt="" />
-        <h2>ReactJS</h2>
-        <div class="rating">
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bx-star'></i>
-          <i class='bx bx-star'></i>
-        </div>
-        <p>
-          “With React.js, a JavaScript-based library,
-           I started to take my previous experience to the next level.”
-        </p>
-      </div>
-
-      <div class="testimonial-item">
-        <img src="img/js.png" alt="" />
-        <h2>JavaScript</h2>
-        <div class="rating">
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bx-star'></i>
-        </div>
-        <p>          “After learning the basic building blocks of the web with HTML and CSS, 
-          I learned javascript to become proficient in web pages.
-          In this way, I increased my competence in developing dynamic and user interactive interfaces.”
-        </p>
-      </div>
-
-      <div class="testimonial-item">
-        <img src="img/Node-.png" alt="" />
-        <h2>Node.js</h2>
-        <div class="rating">
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bx-star'></i>
-          <i class='bx bx-star'></i>
-          <i class='bx bx-star'></i>
-        </div>
-        <p>
-            “I am aiming to improve myself in the full-stack area
-            by integrating this process with React by progressing in the process of learning about 
-            backend development with Node.js.”
-        </p>
-      </div>
-
-      <div class="testimonial-item">
-        <img src="img/nativee.png" alt="" />
-        <h2>React Native</h2>
-        <div class="rating">
-          <i class='bx bxs-star'></i>
-          <i class='bx bxs-star'></i>
-          <i class='bx bx-star'></i>
-          <i class='bx bx-star'></i>
-          <i class='bx bx-star'></i>
-        </div>
-        <p>
-         “In line with my interest in mobile development, one of my primary goals is to build on my previous knowledge and increase my competence 
-         with React Native, a JavaScript-based framework.”
-        </p>
-      </div>
-    </div>
-
-    <button class="scroll-btn right" onclick="scrollTestimonials('right')">&#10095;</button>
-  </div>
-</section>
-
-
-
-
-<!-- Contact -->
-
-
-<section class="contact" id="contact">
-  <h2 class="heading">CONTACT</h2>
-
-  <form action="https://formspree.io/f/xwpbogdp" method="POST">
-    <div class="input-box">
-      <input type="text" name="name" placeholder="Name" required />
-      <input type="email" name="email" placeholder="E-posta" required />
-    </div>
-
-    <div class="input-box">
-      <input type="text" name="phone" placeholder="Phone Number" required />
-      <input type="text" name="subject" placeholder="Subject" required />
-    </div>
-
-    <div class="textarea-box">
-      <textarea name="message" placeholder="Your Message" cols="30" rows="10" required></textarea>
-    </div>
-
-    <div class="submit-box">
-      <input type="submit" value="Send Message" class="btn" />
-    </div>
-  </form>
-</section>
-
-
-
-<!--fooooootr-->
-
-<footer class="footer">
-<div class="social">
-
-  <a href="https://github.com/sudecivgin" target="_blank">
-<i class='bx bxl-github'></i>
-
-
-  <a href="https://www.linkedin.com/in/sude-civgin-964751297/" target="_blank">
-    <i class='bx bxl-linkedin'></i>
-  </a>
-
+    </main>
 </div>
 
-<ul class="list">
-  <li><a href="#home">Home</a></li>
-  <li><a href="#Education">Education</a></li>
-  <li><a href="#Services">Services</a></li>
-  <li><a href="#testimonials">RoadMap</a></li>
-  <li><a href="#contact">Contact</a></li> 
-</ul>
-
-</div>
-
-</footer>
-
-
-<script>
-  function scrollTestimonials(direction) {
-    const wrapper = document.getElementById('testimonial-wrapper');
-    const scrollAmount = 300; 
-
-    if (direction === 'left') {
-      wrapper.scrollBy({
-        left: -scrollAmount,
-        behavior: 'smooth'
-      });
-    } else if (direction === 'right') {
-      wrapper.scrollBy({
-        left: scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  }
-</script>
-
-
+</body>
+</html>
