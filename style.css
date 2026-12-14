@@ -537,3 +537,80 @@ section > p + p {
         right: 16px;
     }
 }
+
+/* ---------- emojis ---------- */
+
+.emoji {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 1.15em;
+    letter-spacing: 0;
+}
+
+.wave {
+    display: inline-block;
+    font-size: 0.8em;
+    transform-origin: 70% 70%;
+    animation: wave 2.4s ease-in-out 1s 2;
+}
+
+@keyframes wave {
+    0%, 60%, 100% { transform: rotate(0); }
+    10%, 30% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wave { animation: none; }
+}
+
+/* ---------- skills list ---------- */
+
+.skill-list {
+    border-top: 1px solid var(--line);
+}
+
+.skill-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.skill-item dt {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 2px;
+}
+
+.skill-item dd {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 22px;
+    row-gap: 4px;
+    color: var(--heading);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.skill-item .sep {
+    color: var(--faint);
+    margin: 0 4px;
+}
+
+.skill-item .nw {
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .skill-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

@@ -47,9 +47,8 @@ const TR = {
     'more': 'Tüm projeler GitHub\'da',
 
     'skills.mobile': 'Mobil',
-    'skills.tools': 'Araçlar ve diller',
-    'lang.tr': 'Türkçe',
-    'lang.en': 'İngilizce',
+    'skills.backend': 'Backend ve Web',
+    'skills.tools': 'DevOps ve Araçlar',
 
     'edu.title': 'Bilgisayar Mühendisliği (Lisans)',
     'edu.text': 'Düzce Üniversitesi · GNO 3.24',
