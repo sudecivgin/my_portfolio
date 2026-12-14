@@ -547,23 +547,32 @@ section > p + p {
     letter-spacing: 0;
 }
 
-.wave {
-    display: inline-block;
-    font-size: 0.8em;
-    transform-origin: 70% 70%;
-    animation: wave 2.4s ease-in-out 1s 2;
+/* name: typing effect with a blinking caret */
+
+.typed {
+    background: linear-gradient(90deg, var(--heading) 0%, var(--heading) 55%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-@keyframes wave {
-    0%, 60%, 100% { transform: rotate(0); }
-    10%, 30% { transform: rotate(14deg); }
-    20% { transform: rotate(-8deg); }
-    40% { transform: rotate(-4deg); }
-    50% { transform: rotate(10deg); }
+.caret {
+    display: inline-block;
+    width: 3px;
+    height: 0.9em;
+    margin-left: 6px;
+    vertical-align: -0.08em;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .wave { animation: none; }
+    .caret { animation: none; }
 }
 
 /* ---------- skills list ---------- */

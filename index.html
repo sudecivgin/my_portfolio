@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
     <script>
         (function () {
             var t = localStorage.getItem('theme') ||
@@ -17,7 +17,7 @@
             document.documentElement.dataset.theme = t;
         })();
     </script>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=5" defer></script>
 </head>
 <body>
 
@@ -36,7 +36,7 @@
     <!-- LEFT: fixed intro -->
     <header class="intro">
         <div>
-            <h1>Sude Çıvgın <span class="wave"></span></h1>
+            <h1 aria-label="Sude Çıvgın"><span class="typed" aria-hidden="true">Sude Çıvgın</span><span class="caret" aria-hidden="true"></span></h1>
             <h2 data-i18n="role">Mobile Developer · Computer Engineer</h2>
             <p class="tagline" data-i18n="tagline">I build iOS and Android apps with React Native, and I work on AI and deep learning.</p>
 

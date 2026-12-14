@@ -92,6 +92,19 @@ langBtn.addEventListener('click', () => {
     setLang(document.documentElement.lang === 'tr' ? 'en' : 'tr');
 });
 
+// ---------- name: typing effect ----------
+const typed = document.querySelector('.typed');
+const fullName = typed.textContent;
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typed.textContent = '';
+    let i = 0;
+    const typeNext = () => {
+        typed.textContent = fullName.slice(0, ++i);
+        if (i < fullName.length) setTimeout(typeNext, 95);
+    };
+    setTimeout(typeNext, 400);
+}
+
 // ---------- theme ----------
 document.getElementById('theme-toggle').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
