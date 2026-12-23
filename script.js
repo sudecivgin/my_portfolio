@@ -137,14 +137,17 @@ function updateActive() {
 window.addEventListener('scroll', updateActive, { passive: true });
 updateActive();
 
-// ---------- space background: drifting stars and the odd shooting star ----------
+// ---------- space background ----------
+// One canvas: drifting stars, a slow comet crossing now and then, and the odd
+// fast shooting star.
 (function () {
     const canvas = document.getElementById('stars');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    let w = 0, h = 0, stars = [], shot = null, nextShot = 3000, last = 0, frame = null;
+    let w = 0, h = 0, stars = [], comet = null, shot = null;
+    let nextComet = 8000, nextShot = 4000, last = 0, frame = null;
     let rgb = '226, 232, 240', maxAlpha = 1;
 
     function readTheme() {
@@ -153,6 +156,7 @@ updateActive();
         maxAlpha = parseFloat(css.getPropertyValue('--star-alpha')) || 1;
     }
 
+    // ----- stars -----
     function star(atTop) {
         const z = Math.random();                 // 0 = far and faint, 1 = near and bright
         return {
@@ -168,27 +172,38 @@ updateActive();
         };
     }
 
-    function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        stars = Array.from({ length: Math.round(Math.min(300, (w * h) / 6500)) }, () => star(true));
+    // ----- a comet crossing, slowly, with a long soft tail -----
+    function drawComet(c) {
+        const a = maxAlpha * Math.sin(Math.PI * Math.min(c.t, 1)) * 0.8;
+        const tx = c.x - c.dx * c.len, ty = c.y - c.dy * c.len;
+        ctx.save();
+        const g = ctx.createLinearGradient(c.x, c.y, tx, ty);
+        g.addColorStop(0, `rgba(${rgb}, ${a * 0.8})`);
+        g.addColorStop(0.4, `rgba(${rgb}, ${a * 0.18})`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(c.x, c.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+
+        const head = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 7);
+        head.addColorStop(0, `rgba(${rgb}, ${a})`);
+        head.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = head;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
     }
 
-    function draw(now) {
-        const dt = Math.min((now - last) / 1000, 0.05);   // seconds, clamped after a background tab
-        last = now;
+    // ----- one frame -----
+    function paint() {
         ctx.clearRect(0, 0, w, h);
 
         for (const s of stars) {
-            s.x += s.vx * dt;
-            s.y += s.vy * dt;
-            s.phase += s.speed * dt;
-            if (s.y < -4 || s.x < -4) Object.assign(s, star(false), { x: Math.random() * w });
-
             const a = maxAlpha * (0.35 + 0.65 * s.z) * (0.65 + 0.35 * Math.sin(s.phase));
             ctx.beginPath();
             ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -196,35 +211,81 @@ updateActive();
             ctx.fill();
         }
 
-        nextShot -= dt * 1000;
-        if (!shot && nextShot <= 0) {
-            const dir = Math.random() < 0.5 ? 1 : -1;
-            shot = { x: w * (0.15 + Math.random() * 0.7), y: h * Math.random() * 0.4, dir, life: 0, len: 90 + Math.random() * 120 };
-            nextShot = 6000 + Math.random() * 10000;
-        }
+        if (comet) drawComet(comet);
+
         if (shot) {
-            shot.life += dt;
-            const t = shot.life / 0.75;                   // lives for three quarters of a second
-            if (t >= 1) {
-                shot = null;
-            } else {
-                const speed = 900;
-                shot.x += shot.dir * speed * dt;
-                shot.y += speed * 0.45 * dt;
-                const a = maxAlpha * Math.sin(Math.PI * t) * 0.9;
-                const g = ctx.createLinearGradient(shot.x, shot.y, shot.x - shot.dir * shot.len, shot.y - shot.len * 0.45);
-                g.addColorStop(0, `rgba(${rgb}, ${a})`);
-                g.addColorStop(1, `rgba(${rgb}, 0)`);
-                ctx.strokeStyle = g;
-                ctx.lineWidth = 1.6;
-                ctx.lineCap = 'round';
-                ctx.beginPath();
-                ctx.moveTo(shot.x, shot.y);
-                ctx.lineTo(shot.x - shot.dir * shot.len, shot.y - shot.len * 0.45);
-                ctx.stroke();
-            }
+            const a = maxAlpha * Math.sin(Math.PI * shot.t) * 0.9;
+            const g = ctx.createLinearGradient(
+                shot.x, shot.y, shot.x - shot.dir * shot.len, shot.y - shot.len * 0.45);
+            g.addColorStop(0, `rgba(${rgb}, ${a})`);
+            g.addColorStop(1, `rgba(${rgb}, 0)`);
+            ctx.strokeStyle = g;
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(shot.x, shot.y);
+            ctx.lineTo(shot.x - shot.dir * shot.len, shot.y - shot.len * 0.45);
+            ctx.stroke();
+        }
+    }
+
+    function step(dt) {
+        for (const s of stars) {
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+            s.phase += s.speed * dt;
+            if (s.y < -4 || s.x < -4) Object.assign(s, star(false), { x: Math.random() * w });
         }
 
+        nextComet -= dt * 1000;
+        if (!comet && nextComet <= 0) {
+            const down = Math.random() < 0.5;
+            const dir = Math.random() < 0.5 ? 1 : -1;
+            const ang = (down ? 0.3 : -0.22) + (Math.random() - 0.5) * 0.12;
+            comet = {
+                x: dir > 0 ? -120 : w + 120,
+                y: h * (0.08 + Math.random() * 0.5),
+                dx: dir * Math.cos(ang),
+                dy: Math.sin(ang),
+                len: 150 + Math.random() * 110,
+                speed: 70 + Math.random() * 45,  // px per second: it takes its time
+                t: 0,
+            };
+            nextComet = 28000 + Math.random() * 30000;
+        }
+        if (comet) {
+            comet.x += comet.dx * comet.speed * dt;
+            comet.y += comet.dy * comet.speed * dt;
+            comet.t += dt / 6;                   // fades in and out over its crossing
+            if (comet.x < -400 || comet.x > w + 400 || comet.y > h + 300 || comet.t > 1) comet = null;
+        }
+
+        nextShot -= dt * 1000;
+        if (!shot && nextShot <= 0) {
+            shot = {
+                x: w * (0.15 + Math.random() * 0.7),
+                y: h * Math.random() * 0.4,
+                dir: Math.random() < 0.5 ? 1 : -1,
+                len: 90 + Math.random() * 120,
+                t: 0,
+            };
+            nextShot = 9000 + Math.random() * 12000;
+        }
+        if (shot) {
+            shot.t += dt / 0.75;                 // lives for three quarters of a second
+            if (shot.t >= 1) {
+                shot = null;
+            } else {
+                shot.x += shot.dir * 900 * dt;
+                shot.y += 900 * 0.45 * dt;
+            }
+        }
+    }
+
+    function draw(now) {
+        step(Math.min((now - last) / 1000, 0.05));   // clamped after a background tab
+        last = now;
+        paint();
         frame = requestAnimationFrame(draw);
     }
 
@@ -239,20 +300,25 @@ updateActive();
         frame = requestAnimationFrame(draw);
     }
 
-    function still() {                                   // one static sky, for reduced motion
-        stop();
-        ctx.clearRect(0, 0, w, h);
-        for (const s of stars) {
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${rgb}, ${maxAlpha * (0.35 + 0.65 * s.z)})`;
-            ctx.fill();
-        }
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stars = Array.from({ length: Math.round(Math.min(300, (w * h) / 6500)) }, () => star(true));
     }
 
     function render() {
         readTheme();
-        reduce.matches ? still() : start();
+        if (reduce.matches) {                    // one still sky, no movement at all
+            stop();
+            comet = shot = null;
+            paint();
+        } else {
+            start();
+        }
     }
 
     readTheme();
@@ -269,6 +335,6 @@ updateActive();
         document.hidden ? stop() : render();
     });
     // follow the light/dark switch
-    new MutationObserver(() => { readTheme(); if (reduce.matches) still(); })
+    new MutationObserver(() => { readTheme(); if (reduce.matches) paint(); })
         .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();
