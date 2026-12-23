@@ -1,6 +1,6 @@
 // ---------- Turkish texts (English is already in the page) ----------
 const TR = {
-    'role': 'Mobil Geliştirici · Bilgisayar Mühendisi',
+    'role': 'Mobil ve Yapay Zekâ Geliştirici',
     'tagline': 'React Native ile iOS ve Android uygulamaları geliştiriyorum; yapay zekâ ve deep learning üzerine de çalışıyorum.',
 
     'nav.about': 'Hakkımda',
@@ -136,3 +136,139 @@ function updateActive() {
 
 window.addEventListener('scroll', updateActive, { passive: true });
 updateActive();
+
+// ---------- space background: drifting stars and the odd shooting star ----------
+(function () {
+    const canvas = document.getElementById('stars');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let w = 0, h = 0, stars = [], shot = null, nextShot = 3000, last = 0, frame = null;
+    let rgb = '226, 232, 240', maxAlpha = 1;
+
+    function readTheme() {
+        const css = getComputedStyle(document.documentElement);
+        rgb = (css.getPropertyValue('--star') || '226, 232, 240').trim();
+        maxAlpha = parseFloat(css.getPropertyValue('--star-alpha')) || 1;
+    }
+
+    function star(atTop) {
+        const z = Math.random();                 // 0 = far and faint, 1 = near and bright
+        return {
+            x: Math.random() * w,
+            y: atTop ? Math.random() * h : h + 4,
+            z,
+            r: 0.4 + z * 1.1,
+            vx: -(3 + z * 14),                   // px per second, drifting left
+            vy: -(8 + z * 26),                   // and upwards
+            phase: Math.random() * Math.PI * 2,  // twinkle
+            speed: 0.5 + Math.random() * 1.2,
+            tint: Math.random() < 0.12,          // a few in the accent colour
+        };
+    }
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        stars = Array.from({ length: Math.round(Math.min(300, (w * h) / 6500)) }, () => star(true));
+    }
+
+    function draw(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);   // seconds, clamped after a background tab
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+
+        for (const s of stars) {
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+            s.phase += s.speed * dt;
+            if (s.y < -4 || s.x < -4) Object.assign(s, star(false), { x: Math.random() * w });
+
+            const a = maxAlpha * (0.35 + 0.65 * s.z) * (0.65 + 0.35 * Math.sin(s.phase));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.tint ? `rgba(94, 234, 212, ${a})` : `rgba(${rgb}, ${a})`;
+            ctx.fill();
+        }
+
+        nextShot -= dt * 1000;
+        if (!shot && nextShot <= 0) {
+            const dir = Math.random() < 0.5 ? 1 : -1;
+            shot = { x: w * (0.15 + Math.random() * 0.7), y: h * Math.random() * 0.4, dir, life: 0, len: 90 + Math.random() * 120 };
+            nextShot = 6000 + Math.random() * 10000;
+        }
+        if (shot) {
+            shot.life += dt;
+            const t = shot.life / 0.75;                   // lives for three quarters of a second
+            if (t >= 1) {
+                shot = null;
+            } else {
+                const speed = 900;
+                shot.x += shot.dir * speed * dt;
+                shot.y += speed * 0.45 * dt;
+                const a = maxAlpha * Math.sin(Math.PI * t) * 0.9;
+                const g = ctx.createLinearGradient(shot.x, shot.y, shot.x - shot.dir * shot.len, shot.y - shot.len * 0.45);
+                g.addColorStop(0, `rgba(${rgb}, ${a})`);
+                g.addColorStop(1, `rgba(${rgb}, 0)`);
+                ctx.strokeStyle = g;
+                ctx.lineWidth = 1.6;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(shot.x, shot.y);
+                ctx.lineTo(shot.x - shot.dir * shot.len, shot.y - shot.len * 0.45);
+                ctx.stroke();
+            }
+        }
+
+        frame = requestAnimationFrame(draw);
+    }
+
+    function stop() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = null;
+    }
+
+    function start() {
+        if (frame) return;
+        last = performance.now();
+        frame = requestAnimationFrame(draw);
+    }
+
+    function still() {                                   // one static sky, for reduced motion
+        stop();
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb}, ${maxAlpha * (0.35 + 0.65 * s.z)})`;
+            ctx.fill();
+        }
+    }
+
+    function render() {
+        readTheme();
+        reduce.matches ? still() : start();
+    }
+
+    readTheme();
+    resize();
+    render();
+
+    let t;
+    window.addEventListener('resize', () => {
+        clearTimeout(t);
+        t = setTimeout(() => { resize(); render(); }, 150);
+    });
+    reduce.addEventListener('change', render);
+    document.addEventListener('visibilitychange', () => {
+        document.hidden ? stop() : render();
+    });
+    // follow the light/dark switch
+    new MutationObserver(() => { readTheme(); if (reduce.matches) still(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
